@@ -1,4 +1,4 @@
-# FLake Explorer — A Python implementation of FLake for Themral and Ice Modeling of Minnesota Lakes
+# FLake Explorer — A Python implementation of FLake for Thermal and Ice Modeling of Minnesota Lakes
 
 Explore lake temperature, mixing, snow, and ice in your browser. Select a lake on the Minnesota map, choose a climate scenario, adjust the model settings and run a simulation.
 

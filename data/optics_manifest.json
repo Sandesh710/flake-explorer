@@ -1,0 +1,46 @@
+{
+  "format_version": 1,
+  "method": "historical_cycle_pchip_v2",
+  "model": "GFDL-ESM4",
+  "lake_count": 1925,
+  "calendar": "365_day",
+  "input_manifest_sha256": "2b7ad9b6e0fbbdf6c57468f6921b601c4793e3d0a0e3fe5367c07d82a595270f",
+  "cycles_sha256": "e38a7039d1afe8984fe8b74310214ba98cf0020fbe0553da519208f5eddc7150",
+  "reference_year": 2014,
+  "historical_repetition_checked": [
+    1951,
+    2014
+  ],
+  "baseline": [
+    1995,
+    2014
+  ],
+  "preserved_startup_year": 1950,
+  "future_period": [
+    2015,
+    2099
+  ],
+  "winter_months": [
+    11,
+    12,
+    1,
+    2
+  ],
+  "interpolated_months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "additional_averaging": false,
+  "monthly_means_preserved": false,
+  "source": "Recorded effective historical Kd, including existing fallback values; original Secchi tables not reconstructed",
+  "scipy_preparation_version": "1.10.1",
+  "numpy_preparation_version": "1.24.3",
+  "preparation_python": "3.8.3",
+  "created_utc": "20261221T004227_846430Z"
+}

@@ -29,7 +29,7 @@ The complete forcing dataset is approximately **7.19 GiB**, stored as **78 relea
 
 ## One setup, three views
 
-**Annual response:** open-water mean mixed-layer temperature, open-water duration, ice-on and ice-off. Choose absolute values or changes from the same experiment's 1995–2014 baseline. Ice-event dates remain undefined in winters without persistent ice. The figure shows near-, mid- and end-century shading and Sen’s slopes for 2015–2099.
+**Annual response:** a compact table reports baseline means, future means and changes for open-water mean mixed-layer temperature, open-water duration, ice-on and ice-off. Choose a variable to display its annual figure, with century-period shading and Sen’s slope for 2015–2099. Ice-event dates remain undefined in winters without persistent ice.
 
 **Thermal structure:** choose a year to show the temperature–depth section during its longest continuous ice-free interval. The thin line marks mixed-layer depth. The vertical field follows FLake's assumed bulk profile; it is not an independent simulation at every plotted depth.
 
@@ -39,7 +39,7 @@ Changing a scientific setting requires a new run. Changing a plot year redraws t
 
 ![Example thermal structure: Pine, 2012](assets/example_thermal.png)
 
-*Illustrative output from Pine's recorded historical inputs; Riley is the opening lake in the interface.*
+*Illustrative output from the earlier recorded-input version; Riley is the opening lake. This preview image has not been regenerated for the interpolated optical inputs.*
 
 ## Definitions
 
@@ -54,7 +54,7 @@ Initial-condition controls apply on **1 January 1950**. The model warms up throu
 
 FLake represents a one-dimensional, two-layer water column, prognostic snow and ice, and optional bottom-sediment heat exchange. The physics engine and daily integration loop are preserved from the verified implementation. Snow off gives bare-ice thermodynamics; it does not turn off lake ice.
 
-Required daily inputs are incoming shortwave and longwave radiation (W m⁻²), air temperature (°C), vapor pressure (mb), wind speed (m s⁻¹), raw partitioned snowfall (kg m⁻² s⁻¹), and light extinction (m⁻¹). Native incoming longwave is supplied directly. The example's snowfall is already partitioned; snow retention is applied once within the runner. The supplied daily optical values are preserved. A constant light-extinction value is an explicit alternative experiment.
+Required daily inputs are incoming shortwave and longwave radiation (W m⁻²), air temperature (°C), vapor pressure (mb), wind speed (m s⁻¹), raw partitioned snowfall (kg m⁻² s⁻¹), and light extinction (m⁻¹). Native incoming longwave is supplied directly. The example's snowfall is already partitioned; snow retention is applied once within the runner. By default, each lake’s verified historical seasonal light-extinction cycle is interpolated to daily values and repeated under every future scenario. November–February retains the historical winter plateau. **Monthly cycle** uses the same repeating cycle without interpolation; **Constant κd** applies a chosen value throughout the experiment. See [optical inputs](docs/OPTICAL_INPUTS.md) for the seasonal rule and assumptions.
 
 Defaults include snow/ice albedo endpoints 0.60/0.10, minimum snow conductivity 0.30 W m⁻¹ K⁻¹, snow-density coefficient 2000 and an active sediment module. Lake-specific physical parameters are loaded from the catalogue. Initial sediment temperature and the prescribed lower-boundary temperature are separate controls.
 
@@ -66,7 +66,8 @@ Defaults include snow/ice albedo endpoints 0.60/0.10, minimum snow conductivity 
 | `flake/dashboard.py` | Lake selection, linked map and controls |
 | `flake/configuration.py` | Physical settings and independent initial states |
 | `flake/experiments.py` | Warm-up, baseline, SSP continuation and caching |
-| `flake/data_access.py` | Checksum-verified downloads and lossless inputs |
+| `flake/data_access.py` | Checksum-verified downloads and lossless archived inputs |
+| `flake/optics.py`, `data/optics_cycles.npz` | Verified repeating optical cycles and daily model inputs |
 | `flake/model.py` | Preserved daily integration loop |
 | `flake/physics.py` | Preserved FLake physics and original source notices |
 | `flake/indicators.py` | Annual metrics and seasonal ice dates |
@@ -76,7 +77,7 @@ Defaults include snow/ice albedo endpoints 0.60/0.10, minimum snow conductivity 
 
 ## Verification and attribution
 
-The century input export passed all **9,625 lake/period cases**. Numerical comparisons against production passed **60 cases for 12 representative lakes**, including full historical and four future integrations through 2099. Ice classifications were identical. Snow-off, sediment-off and parameter-customization checks passed. These representative checks do not assert that every lake has been rerun or validate the model against observations. The new interface and experiment wrapper have additional checks described in [verification](verification/README.md).
+The archived century input export passed **9,625 lake/period cases**. Earlier production comparisons passed **60 cases for 12 representative lakes**, with identical ice classifications, for the **archived optical inputs**. Those comparisons do not establish numerical identity or observational skill for the new interpolated/repeating optical forcing. The separate [optical-input verification](verification/OPTICAL_UPDATE.md) records cycle checks and model-test scope for this update. The physical engine is unchanged; modified inputs can change temperatures, mixing and ice. Additional interface checks are described in [verification](verification/README.md).
 
 FLake was developed by **Dmitrii Mironov and collaborators at the German Weather Service (DWD)**. Original code-owner notices remain in the physics source. Reference: Mironov (2008), *Parameterization of Lakes in Numerical Weather Prediction. Description of a Lake Model*, COSMO Technical Report 11, [doi:10.5676/DWD_pub/nwv/cosmo-tr_11](https://doi.org/10.5676/DWD_pub/nwv/cosmo-tr_11). See [NOTICE.md](NOTICE.md) and [CITATION.cff](CITATION.cff) for model, data and companion-study attribution.
 

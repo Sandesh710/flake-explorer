@@ -111,7 +111,7 @@ class Dashboard:
         self.depth = _number('D · Mean depth (m)')
         self.fetch = _number('F · Fetch (m)')
         self.area = _number('A · Area (km²)')
-        self.optics = W.ToggleButtons(options=[('Supplied optics', 'supplied'), ('Constant κd', 'constant')], value='supplied')
+        self.optics = W.ToggleButtons(options=[('Smooth seasonal κd', 'supplied'), ('Monthly cycle', 'monthly'), ('Constant κd', 'constant')], value='supplied')
         self.kd = _number('κd · Extinction (m⁻¹)', 1)
         self.retention_mode = W.ToggleButtons(options=[('Area relation', 'area'), ('Manual retention', 'manual')], value='area')
         self.retention = _number('Rs · Snow retention', .5)
@@ -384,6 +384,7 @@ class Dashboard:
         options = ModelOptions(snow=self.snow.value, sediments=self.sediments.value,
             sediment_depth_m=self.boundary_depth.value, sediment_temperature_c=self.boundary_temp.value,
             light_extinction_m_inv=self.kd.value if self.optics.value == 'constant' else None,
+            optics_mode='historical_cycle_monthly' if self.optics.value == 'monthly' else 'historical_cycle_pchip',
             **{k: v.value for k, v in self.advanced_fields.items()})
         initial = InitialConditions(**{k: v.value for k, v in self.initial_fields.items()})
         return lake, options, initial

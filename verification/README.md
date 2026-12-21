@@ -8,3 +8,8 @@
 The new annual definition averages all ice-free days, replacing the old manuscript analysis's fixed month filter intentionally. Calendar and seasonal-coordinate edge cases are checked separately. Source physics, integration and vertical-profile reconstruction remain unchanged.
 
 No observations are bundled in this interface. Numerical reproduction of production runs is distinct from validation against measured lake conditions.
+
+## Repeating optical-cycle update
+
+The original numerical comparisons above refer to archived optical inputs. The current default uses a separate repeating/interpolated historical optical cycle and can produce different results. Read [Optical update verification](OPTICAL_UPDATE.md) and its generated build/model reports for the scope of the new checks. The physical engine, integration loop and temperature-profile reconstruction remain unchanged.
+

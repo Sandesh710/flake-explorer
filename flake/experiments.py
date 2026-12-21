@@ -1,5 +1,5 @@
 """Warm-up, historical integration and SSP continuation for one experiment."""
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, replace
 from collections import OrderedDict
 import hashlib
 import json
@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 from .configuration import Lake, ModelOptions, InitialConditions
 from .model import simulate, Simulation, _engine
+from .optics import OpticalCycles
 
 SCENARIO_LABELS = {'ssp126': 'SSP1-2.6', 'ssp245': 'SSP2-4.5', 'ssp370': 'SSP3-7.0', 'ssp585': 'SSP5-8.5'}
 
@@ -26,7 +27,8 @@ def lake_from_row(row):
 
 
 def default_options(row):
-    return ModelOptions(sediment_depth_m=float(row['depth_bs_m']), sediment_temperature_c=float(row['T_bs_C']))
+    return ModelOptions(sediment_depth_m=float(row['depth_bs_m']), sediment_temperature_c=float(row['T_bs_C']),
+        optics_mode='historical_cycle_pchip')
 
 
 def production_state(row):
@@ -71,6 +73,7 @@ class ExperimentRunner:
         self.store = store
         self.history_cache = OrderedDict()
         self.result_cache = OrderedDict()
+        self.optical_cycles = None
 
     @staticmethod
     def _remember(cache, key, value, maximum=2):
@@ -88,14 +91,21 @@ class ExperimentRunner:
         if len(row) != 1:
             raise ValueError('Choose a catalogue lake before running.')
         row = row.iloc[0].to_dict()
-        default_mode = (lake == lake_from_row(row) and options == default_options(row) and initial == default_initial(row))
+        default_mode = (lake == lake_from_row(row) and replace(options, optics_mode='historical_cycle_pchip') == default_options(row) and initial == default_initial(row))
         if default_mode:
             state = production_state(row)
+        optical_mode = 'constant' if options.light_extinction_m_inv is not None else options.optics_mode
+        if optical_mode in ('historical_cycle_pchip', 'historical_cycle_monthly') and self.optical_cycles is None:
+            self.optical_cycles = OpticalCycles(self.store.root, self.store.identity)
+        optical_identity = self.optical_cycles.identity if optical_mode in ('historical_cycle_pchip', 'historical_cycle_monthly') else None
         settings = {'lake': asdict(lake), 'options': asdict(options), 'initial_conditions': asdict(initial),
             'initial_state': state, 'initial_date': '1950-01-01', 'warmup': [1950, 1994],
             'baseline': [1995, 2014], 'display_period': [1995, 2099],
             'forcing_model': 'GFDL-ESM4', 'calendar': '365_day', 'data_manifest_sha256': self.store.identity,
-            'initialization_mode': 'production_defaults' if default_mode else 'user_defined'}
+            'initialization_mode': 'production_defaults' if default_mode else 'user_defined',
+            'optics_processing': {'mode': optical_mode, 'optics_manifest_sha256': optical_identity,
+                'historical_cycle_repeats_in_future': optical_mode.startswith('historical_cycle_'),
+                'reference_year': 2014 if optical_mode.startswith('historical_cycle_') else None}}
         history_key = hashlib.sha256(json.dumps(settings, sort_keys=True, allow_nan=False).encode()).hexdigest()
         key = history_key + ':' + scenario
         if key in self.result_cache:
@@ -104,6 +114,8 @@ class ExperimentRunner:
         if history_key not in self.history_cache:
             progress('Loading historical weather…')
             historical = self.store.load(lake.lake_id, 'historical', progress)
+            if optical_identity is not None:
+                historical = self.optical_cycles.apply(historical, lake.lake_id, optical_mode)
             progress('Warming up the lake: 1950–1994…')
             warmup = simulate(lake, historical.loc[historical.date < '1995-01-01'], options, restart=state)
             # Preserve the preceding July–December for the complete winter ending in 1995.
@@ -114,6 +126,8 @@ class ExperimentRunner:
         context, baseline = self.history_cache[history_key]
         progress('Loading {} weather…'.format(SCENARIO_LABELS[scenario]))
         future_inputs = self.store.load(lake.lake_id, scenario, progress)
+        if optical_identity is not None:
+            future_inputs = self.optical_cycles.apply(future_inputs, lake.lake_id, optical_mode)
         progress('Simulating {}: 2015–2099…'.format(SCENARIO_LABELS[scenario]))
         future = simulate(lake, future_inputs, options, restart=baseline.final_state)
         daily = pd.concat([context, baseline.daily, future.daily], ignore_index=True)

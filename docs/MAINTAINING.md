@@ -1,41 +1,37 @@
-# Updating the repository and data release
+# Maintaining FLake Explorer
 
-## Review before replacing the public notebook
+## Applying the optical-forcing update
 
-Use `MSI_Preview_FLake_Dashboard.ipynb` supplied with this update. It writes a fresh scratch folder, checks the new experiment wrapper against production, and prepares a small three-lake Colab preview. Review its `DASHBOARD_PREVIEW_REPORTS.zip` and try the controls in Colab before replacing the working public version.
+Run the supplied MSI update notebook. It creates a new scratch-global staging directory, verifies all historical lake cycles, builds the compact optical dataset, updates a copy of the current code/documentation, and tests representative real lake experiments. Original research files and the live repository are not modified.
 
-The preview archive contains real inputs for Riley and the catalogue's shallowest/deepest lakes. It is intended for testing; the full release still contains all 1,925. No observation data are needed for this interface.
+Review `OPTICS_UPDATE_REPORTS.zip` and the model sensitivity statistics. If any lake fails the historical-cycle audit, the builder reports it rather than averaging it or silently shrinking the catalogue. A public update ZIP is produced only when all required build and model checks pass.
 
-## Repository files
+Test `FLake_Optics_Colab_Preview.zip` with the generated preview notebook in Colab before committing. It includes four real lakes and the selected pilot SSP; the code and optical data match the staged public version. The restricted preview is separate from the full catalogue.
 
-The code update ZIP contains a top-level `flake-explorer` folder. Upload its **contents with folders intact**, using the existing GitHub web editor workflow. The `flake`, `assets`, `data`, `docs` and `verification` directories must remain directories. Commit the update yourself with a message such as `Add century simulation dashboard`.
+## Files to commit
 
-The small `data/lakes.csv` and `data/data_manifest.json` belong in the code repository. The manifest is the exact one reviewed after the MSI export. The 78 large ZIP bundles stay outside Git history.
+Upload the contents of the generated `flake-explorer` folder with directories preserved. Commit the changed Python modules, the two small `data/optics_*` files, the notebooks, README, documentation and generated verification reports together. Suggested message: `Use a repeating historical optical cycle with daily interpolation`.
 
-Retain the previous release `data-v1.0.0` so the earlier tutorial remains recoverable. Outdated root duplicates (`build_summary.json`, `model_checks.json`, `model_code_sha256.json`) and old guide modules that are no longer referenced can be removed during cleanup. `flake/notebook.py` and `flake/observations.py` are not part of this new interface; preserve them in repository history if removing them from the current tree. Do not delete original research files on MSI.
+Do not upload the build's local input export, caches, model-output folder or the Colab preview ZIP into Git history. No token or automated commit is required for this workflow. Use the existing GitHub web editor/manual commit workflow.
 
-## Full input release
+The weather release **data-v2.0.0 is already published**. Its 78 assets and `data/data_manifest.json` stay unchanged. No re-upload of the 7.19 GiB weather data is needed for this optical update. Archive checksums are verified first; the documented optical transformation occurs afterward in the experiment wrapper.
 
-Prepare a new data release with tag **data-v2.0.0**, title **GFDL-ESM4 inputs — 1,925 lakes, 1950–2099**. Initially keep it as a draft while uploading and checking the asset list. The 1950–1994 portion supports warm-up; displayed baseline and projections are 1995–2099.
+## Scientific verification
 
-Upload the **78 individual ZIPs** from the existing MSI export's `release_assets` directory. Do not upload the entire 7.19 GiB dataset as one ZIP and do not attach it to the release-notes text box. Use the release's binary-asset attachment area. If uploading directly from MSI, use a dedicated authenticated uploader in your own Jupyter session rather than sharing a token in chat or putting one in the repository.
+`data/optics_manifest.json` identifies the compact optical file, original input manifest and preparation method. `flake/optics.py` checks the identity before use. Optical mode and optical manifest identity participate in experiment cache keys and exported settings. A new optical dataset therefore needs an updated optical manifest and fresh tests.
 
-The code downloads assets from:
+The default is an interpolated repeating historical cycle. Monthly-cycle and constant alternatives run through their own warm-up. Archived-input reproduction remains available through the Python recorded mode. Do not label new default results as identical to archived production output.
 
-`https://github.com/Sandesh710/flake-explorer/releases/download/data-v2.0.0/<asset filename>`
+Retain the original source notices, citations and unchanged physics. Do not overwrite old research outputs or reinterpret past manuscript results as recalculated with the new optical forcing. The old verification reports and example images remain historical records; their scope is stated in the README.
 
-Every required filename, size and SHA-256 is in `data/data_manifest.json`. Do not rename the bundles. After all assets match the manifest, publish the data release. Publishing a release is separate from committing source code.
+## Test after the manual update
 
-## Test the published version
+Open the public notebook in a fresh Colab runtime. Run a default lake/scenario, change the optical mode, change the plot year, try a second SSP, and inspect the downloaded settings and daily Kd columns. Test snow off, sediment off and a changed depth. The map, search, lake outlines and integrated result navigation should retain their accepted behavior.
 
-Open the repository's Colab badge in a fresh runtime. Check that setup loads the updated code, a default lake/scenario run downloads only its required bundles, the map and search selection agree, parameter changes mark results as out of date, and year changes only redraw. Try a second SSP, snow off, sediment off, a constant κd and a changed depth, then inspect the downloaded experiment settings.
+Live Colab runtimes retain loaded code and caches until restarted/reloaded. GitHub notebook viewing authorization does not authenticate Python downloads from a private repository. The current public repository and published data release must remain accessible to users.
 
-The public repository and release must be accessible to Colab. Authorizing the notebook viewer to GitHub does not automatically authenticate a Python runtime's `git clone` or data download.
+## Other maintenance
 
-## Editing later
+Edit user-facing controls in `flake/dashboard.py`, annual indicators in `flake/indicators.py`, and figures in the plotting modules. Keep definitions documented. The direct `simulate` API uses supplied daily input Kd in recorded mode; cycle modes require inputs prepared by `ExperimentRunner` or `OpticalCycles.apply`.
 
-Change display text/layout in `flake/dashboard.py`, annual definitions in `flake/indicators.py`, and figures in the plotting modules. Keep scientific definitions documented. Changes to the physical engine or integration arithmetic need their own numerical checks; shortening code is not a reason to change the physics.
-
-Update the release manifest only when exporting a new, verified dataset. A manifest change changes the input-cache identity. Existing live Colab sessions keep their loaded Python code until reloaded or restarted; opening a fresh runtime is the clearest way to test a repository update.
-
-Keep the original third-party source notices and appropriate model/data citations. No blanket license for inherited code is asserted by this update.
+Update the original weather manifest only when exporting a separate verified weather dataset. Preserve existing release assets for older code versions. No blanket license for inherited third-party code is asserted by this update.

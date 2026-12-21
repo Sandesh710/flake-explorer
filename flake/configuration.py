@@ -50,6 +50,7 @@ class ModelOptions:
     wind_height_m: float = 10.0
     temperature_humidity_height_m: float = 2.0
     air_pressure_pa: float = 100000.0
+    optics_mode: str = "recorded"
 
     def validate(self):
         for name in ['sediment_depth_m','wind_height_m','temperature_humidity_height_m','air_pressure_pa']:
@@ -57,6 +58,8 @@ class ModelOptions:
                 raise ValueError(name + " must be positive and finite.")
         if not math.isfinite(self.sediment_temperature_c) or not 0 <= self.sediment_temperature_c <= 40:
             raise ValueError("Sediment boundary temperature must be between 0 and 40 °C.")
+        if self.optics_mode not in ("recorded", "historical_cycle_monthly", "historical_cycle_pchip"):
+            raise ValueError("Choose recorded, historical_cycle_monthly or historical_cycle_pchip optics.")
         if self.light_extinction_m_inv is not None and (not math.isfinite(self.light_extinction_m_inv) or self.light_extinction_m_inv <= 0):
             raise ValueError("Light extinction must be positive and finite.")
         if (

@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "expected_runs": 12,
+  "passed_runs": 12,
+  "pilot_lakes": [
+    "10000200",
+    "02000700",
+    "69042900",
+    "01000100"
+  ],
+  "pilot_scenarios": [
+    "ssp245"
+  ],
+  "scope": "Real selected-lake 1950-start integrations, own baselines, full 2014/2015 handoff, selected SSPs through 2099. Sensitivity check, not new observational validation.",
+  "checks": [
+    {
+      "lake_id": "10000200",
+      "scenario": "ssp245",
+      "mode": "recorded",
+      "status": "PASS",
+      "initial_date": "1950-01-01",
+      "complete_state_handoff_checked": true,
+      "daily_cycle_verified_every_future_year": false
+    },
+    {
+      "lake_id": "10000200",
+      "scenario": "ssp245",
+      "mode": "historical_cycle_monthly",
+      "status": "PASS",
+      "initial_date": "1950-01-01",
+      "complete_state_handoff_checked": true,
+      "daily_cycle_verified_every_future_year": true
+    },
+    {
+      "lake_id": "10000200",
+      "scenario": "ssp245",
+      "mode": "historical_cycle_pchip",
+      "status": "PASS",
+      "initial_date": "1950-01-01",
+      "complete_state_handoff_checked": true,
+      "daily_cycle_verified_every_future_year": true
+    },
+    {
+      "lake_id": "02000700",
+      "scenario": "ssp245",
+      "mode": "recorded",
+      "status": "PASS",
+      "initial_date": "1950-01-01",
+      "complete_state_handoff_checked": true,
+      "daily_cycle_verified_every_future_year": false
+    },
+    {
+      "lake_id": "02000700",
+      "scenario": "ssp245",
+      "mode": "historical_cycle_monthly",
+      "status": "PASS",
+      "initial_date": "1950-01-01",
+      "complete_state_handoff_checked": true,
+      "daily_cycle_verified_every_future_year": true
+    },
+    {
+      "lake_id": "02000700",
+      "scenario": "ssp245",
+      "mode": "historical_cycle_pchip",
+      "status": "PASS",
+      "initial_date": "1950-01-01",
+      "complete_state_handoff_checked": true,
+      "daily_cycle_verified_every_future_year": true
+    },
+    {
+      "lake_id": "69042900",
+      "scenario": "ssp245",
+      "mode": "recorded",
+      "status": "PASS",
+      "initial_date": "1950-01-01",
+      "complete_state_handoff_checked": true,
+      "daily_cycle_verified_every_future_year": false
+    },
+    {
+      "lake_id": "69042900",
+      "scenario": "ssp245",
+      "mode": "historical_cycle_monthly",
+      "status": "PASS",
+      "initial_date": "1950-01-01",
+      "complete_state_handoff_checked": true,
+      "daily_cycle_verified_every_future_year": true
+    },
+    {
+      "lake_id": "69042900",
+      "scenario": "ssp245",
+      "mode": "historical_cycle_pchip",
+      "status": "PASS",
+      "initial_date": "1950-01-01",
+      "complete_state_handoff_checked": true,
+      "daily_cycle_verified_every_future_year": true
+    },
+    {
+      "lake_id": "01000100",
+      "scenario": "ssp245",
+      "mode": "recorded",
+      "status": "PASS",
+      "initial_date": "1950-01-01",
+      "complete_state_handoff_checked": true,
+      "daily_cycle_verified_every_future_year": false
+    },
+    {
+      "lake_id": "01000100",
+      "scenario": "ssp245",
+      "mode": "historical_cycle_monthly",
+      "status": "PASS",
+      "initial_date": "1950-01-01",
+      "complete_state_handoff_checked": true,
+      "daily_cycle_verified_every_future_year": true
+    },
+    {
+      "lake_id": "01000100",
+      "scenario": "ssp245",
+      "mode": "historical_cycle_pchip",
+      "status": "PASS",
+      "initial_date": "1950-01-01",
+      "complete_state_handoff_checked": true,
+      "daily_cycle_verified_every_future_year": true
+    }
+  ]
+}

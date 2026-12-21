@@ -4,7 +4,7 @@ Open `Run_FLake.ipynb`, run setup, then launch the dashboard. A standard Colab C
 
 ## Lake selection and properties
 
-Search by lake name, county or eight-digit ID. Click a point on the map to select that lake; selection reloads its physical defaults and highlights its location. The overview button returns to Minnesota. The interactive background uses bundled state boundaries and makes no requests to raster tile servers. Point locations are from the catalogue; they are not lake outlines or bathymetric maps. Colors show mean depth, and point size follows lake area.
+Search by lake name, county or eight-digit ID. Click a point on the map to select that lake; selection reloads its physical defaults and highlights its location. The overview button returns to Minnesota. The interactive background uses bundled state boundaries and makes no requests to raster tile servers. Point locations are from the catalogue; a selected lake shows its available outline and a star marker. The outline is not a bathymetric map. Colors show mean depth, and point size follows lake area.
 
 | Symbol | Quantity | Unit |
 |---|---|---|
@@ -14,13 +14,13 @@ Search by lake name, county or eight-digit ID. Click a point on the map to selec
 | κd | Light extinction | m⁻¹ |
 | Rs | Snow-retention factor | dimensionless, 0–1 |
 
-The default optical mode uses the supplied daily series. Selecting constant κd replaces that series for the entire experiment, including warm-up. A constant value is not inferred silently from a lake's climatology.
+**Smooth seasonal κd** is the default: the verified historical monthly cycle is interpolated to daily values and repeated in every future year/SSP. **Monthly cycle** retains that repeating cycle as monthly steps. **Constant κd** uses your chosen value throughout warm-up, baseline and projections. These are input experiments, not smoothing of model outputs. See [Optical inputs](OPTICAL_INPUTS.md) for assumptions, fallback handling and verification.
 
 Automatic snow retention uses the final Minnesota relationship, with A in km²:
 
 $$R_s(A)=0.10+0.90\exp\left[-(A/0.5104)^{0.2116}\right].$$
 
-Changing area updates this factor. Manual mode lets you set it independently. Retention changes modeled snow accumulation and the resulting snow depth. It is applied exactly once to the raw snowfall input. The model does not explicitly resolve spatial snow redistribution.
+Lake area is read-only. Automatic retention uses its recorded area; manual mode lets you set retention independently. Retention changes modeled snow accumulation and the resulting snow depth. It is applied exactly once to the raw snowfall input. The model does not explicitly resolve spatial snow redistribution.
 
 ## Initial conditions and components
 
@@ -30,7 +30,7 @@ The bulk water temperature is derived consistently from the selected layer state
 
 **Snow cover off** prevents snow accumulation but keeps ice physics active. **Sediment heat exchange off** disables bottom-sediment heat exchange. The initial active sediment state HB1,0 / TB1,0 is distinct from the prescribed lower-boundary depth/temperature Dbs / Tbs.
 
-Surface exchange and albedo controls are optional. Defaults use 10 m wind, 2 m air temperature/humidity and 100,000 Pa air pressure. The density range 100–400 kg m⁻³ and density coefficient 2000 remain those of the verified configuration. The daily timestep is fixed; no unsupported subdaily option is offered.
+Surface exchange and albedo controls are optional. Defaults use 10 m wind, 2 m air temperature/humidity and 100,000 Pa air pressure. The density range is fixed at 100–400 kg m⁻³; the snow-density coefficient defaults to 2000 and can be changed in the optional settings. The daily timestep is fixed; no unsupported subdaily option is offered.
 
 ## Annual results
 

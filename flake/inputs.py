@@ -5,6 +5,9 @@ REQUIRED_COLUMNS = ['date', 'shortwave_w_m2', 'longwave_w_m2', 'air_temperature_
 
 def validate_meteorology(frame, options):
     """Accept daily Gregorian or noleap data without inventing missing forcing."""
+    if options.light_extinction_m_inv is None and options.optics_mode != 'recorded':
+        if frame.attrs.get('optics_mode') != options.optics_mode:
+            raise ValueError('Cycle optics must be prepared by ExperimentRunner or OpticalCycles.apply before simulate; raw custom inputs should use recorded mode.')
     d=frame.copy().reset_index(drop=True)
     needed=[c for c in REQUIRED_COLUMNS if not (c=='light_extinction_m_inv' and options.light_extinction_m_inv is not None)]
     missing=sorted(set(needed)-set(d))

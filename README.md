@@ -31,15 +31,15 @@ The complete forcing dataset is approximately **7.19 GiB**, stored as **78 relea
 
 **Annual response:** a compact table reports baseline means, future means and changes for open-water mean mixed-layer temperature, open-water duration, ice-on and ice-off. Choose a variable to display its annual figure, with century-period shading and Sen’s slope for 2015–2099. Ice-event dates remain undefined in winters without persistent ice.
 
-**Thermal structure:** choose a year to show the temperature–depth section during its longest continuous ice-free interval. The thin line marks mixed-layer depth. The vertical field follows FLake's assumed bulk profile; it is not an independent simulation at every plotted depth.
+**Thermal structure:** choose a year to show the temperature–depth section during its longest continuous ice-free interval. The vertical field follows FLake's assumed bulk profile; it is not an independent simulation at every plotted depth.
 
 **Snow and ice:** choose a complete winter. Snow appears above the interface and ice extends downward. The plotting window follows the cover season rather than leaving months of empty space.
 
 Changing a scientific setting requires a new run. Changing a plot year redraws the existing result. Identical experiment settings reuse the session's cached computation; SSP branches share a historical run only when every scientific setting agrees.
 
-![Example thermal structure: Pine, 2012](assets/example_thermal.png)
+![Example thermal structure: Bde Maka Ska, 2057](assets/example_thermal.png)
 
-*Illustrative output from the earlier recorded-input version; Riley is the opening lake. This preview image has not been regenerated for the interpolated optical inputs.*
+*Example from the Bde Maka Ska SSP2-4.5 experiment with smooth seasonal light extinction. The section shows the reconstructed daily temperature profile without a mixed-layer-depth overlay.*
 
 ## Definitions
 
@@ -82,3 +82,4 @@ The archived century input export passed **9,625 lake/period cases**. Earlier pr
 FLake was developed by **Dmitrii Mironov and collaborators at the German Weather Service (DWD)**. Original code-owner notices remain in the physics source. Reference: Mironov (2008), *Parameterization of Lakes in Numerical Weather Prediction. Description of a Lake Model*, COSMO Technical Report 11, [doi:10.5676/DWD_pub/nwv/cosmo-tr_11](https://doi.org/10.5676/DWD_pub/nwv/cosmo-tr_11). See [NOTICE.md](NOTICE.md) and [CITATION.cff](CITATION.cff) for model, data and companion-study attribution.
 
 For input details and experiments, see [the user guide](docs/USER_GUIDE.md). For release uploads and updating the notebook, see [maintaining this repository](docs/MAINTAINING.md).
+

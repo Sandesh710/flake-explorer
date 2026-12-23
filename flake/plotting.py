@@ -6,7 +6,6 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
-import matplotlib.patheffects as effects
 from matplotlib.patches import Polygon
 from matplotlib.ticker import MaxNLocator
 from matplotlib.lines import Line2D
@@ -122,8 +121,6 @@ def _section(ax,simulation,d,vmax,panel=''):
     depths,temp=temperature_profiles(simulation,d)
     image=ax.contourf(mdates.date2num(pd.to_datetime(d.date)),depths,temp,levels=np.linspace(0,vmax,71),cmap=('turbo' if 'turbo' in plt.colormaps() else 'jet'),vmin=0,vmax=vmax,zorder=-1)
     ax.set_rasterization_zorder(0)
-    line,=ax.plot(pd.to_datetime(d.date),d.mixed_layer_depth_m,c='black',lw=1.0,label='Mixed-layer depth')
-    line.set_path_effects([effects.Stroke(linewidth=2.0,foreground='white'),effects.Normal()])
     ice=d.ice_thickness_m.to_numpy(float)>=.01
     transitions=np.diff(np.r_[False,ice,False].astype(int))
     for begin,finish in zip(np.flatnonzero(transitions==1),np.flatnonzero(transitions==-1)):
@@ -139,7 +136,8 @@ def _section(ax,simulation,d,vmax,panel=''):
     handles,labels=ax.get_legend_handles_labels()
     if ice.any():
         handles.append(Line2D([0],[0],color='#657b8a',lw=4));labels.append('Ice cover (top edge)')
-    ax.legend(handles,labels,loc='lower left',frameon=True,facecolor='white',edgecolor='black',fontsize=10,framealpha=.9)
+    if handles:
+        ax.legend(handles,labels,loc='lower left',frameon=True,facecolor='white',edgecolor='black',fontsize=10,framealpha=.9)
     _axis(ax)
     return image
 
@@ -234,3 +232,4 @@ def compare_winter(first,second,ending_year=2014):
         fig.suptitle(f'Snow and ice | Winter {int(ending_year)-1}–{int(ending_year)}',fontsize=18,fontweight='bold',y=.98)
         fig.subplots_adjust(left=.09,right=.98,top=.87,bottom=.12)
     return fig
+

@@ -42,7 +42,7 @@ Both dates are stored as actual dates and as noleap days since the preceding Jul
 
 ## Figures and download
 
-The thermal view shows the longest continuous open-water interval in the chosen year. This is a display choice; annual duration includes all ice-free days. The temperature section uses the preserved FLake profile reconstruction and a thin mixed-layer overlay.
+The thermal view shows the longest continuous open-water interval in the chosen year. This is a display choice; annual duration includes all ice-free days. The temperature section uses the preserved FLake profile reconstruction without a mixed-layer-depth overlay.
 
 The winter view uses snow above the interface and ice extending downward, cropped around the modeled cover season. Year selectors redraw without recalculating the model.
 
@@ -57,3 +57,4 @@ The bundled catalogue and area-retention relation are specific to the Minnesota 
 ## Trend annotations
 
 Annual figures show Sen’s slope over 2015–2099 as the median of all valid pairwise annual slopes, scaled to one decade: °C per decade for open-water mean mixed-layer temperature and days per decade for open-water duration and the two ice dates. Missing events are omitted, never replaced by zeros. Ice-date slopes use the continuous seasonal coordinate. Shading marks 2020–2040, 2050–2070 and 2080–2099. The same slopes are recorded in the experiment download.
+

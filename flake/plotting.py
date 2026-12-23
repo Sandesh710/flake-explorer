@@ -117,9 +117,40 @@ def forcing_plot(meteo,lake,year=2012):
     return fig
 
 
+def _weekly_temperature_profiles(simulation, frame):
+    """Average reconstructed temperatures at each depth, never bulk states.
+
+    Non-overlapping windows contain seven model days, starting at the first
+    day of the displayed interval. A final shorter window uses available days.
+    The noleap calendar stays unchanged: no February 29 values are inserted.
+    Each mean profile is located at the mean timestamp of its contributing days.
+    """
+    if frame.empty:
+        raise ValueError('No daily profiles are available for this interval.')
+    dates = pd.DatetimeIndex(pd.to_datetime(frame.date))
+    if dates.hasnans or dates.has_duplicates or not dates.is_monotonic_increasing:
+        raise ValueError('Profile dates must be valid, unique and increasing.')
+    depths, daily = temperature_profiles(simulation, frame)
+    # Each row is one model day; all depths use exactly the same window.
+    starts = range(0, len(frame), 7)
+    means = np.column_stack([daily[:, i:i + 7].mean(axis=1) for i in starts])
+    centers = pd.DatetimeIndex([dates[i:i + 7].mean() for i in starts])
+    return depths, centers, means
+
+
 def _section(ax,simulation,d,vmax,panel=''):
-    depths,temp=temperature_profiles(simulation,d)
-    image=ax.contourf(mdates.date2num(pd.to_datetime(d.date)),depths,temp,levels=np.linspace(0,vmax,71),cmap=('turbo' if 'turbo' in plt.colormaps() else 'jet'),vmin=0,vmax=vmax,zorder=-1)
+    depths,centers,temp=_weekly_temperature_profiles(simulation,d)
+    # Extend edge means to the interval bounds so no days disappear at the edges.
+    times=mdates.date2num(centers)
+    left=mdates.date2num(pd.Timestamp(d.date.iloc[0]))
+    right=mdates.date2num(pd.Timestamp(d.date.iloc[-1]))
+    if times[0]>left:
+        times=np.r_[left,times];temp=np.column_stack([temp[:,0],temp])
+    if times[-1]<right:
+        times=np.r_[times,right];temp=np.column_stack([temp,temp[:,-1]])
+    if len(times)==1:
+        times=np.r_[times[0]-.5,times[0]+.5];temp=np.repeat(temp,2,axis=1)
+    image=ax.contourf(times,depths,temp,levels=np.linspace(0,vmax,71),cmap=('turbo' if 'turbo' in plt.colormaps() else 'jet'),vmin=0,vmax=vmax,zorder=-1)
     ax.set_rasterization_zorder(0)
     ice=d.ice_thickness_m.to_numpy(float)>=.01
     transitions=np.diff(np.r_[False,ice,False].astype(int))
@@ -154,7 +185,7 @@ def thermal_figure(simulation,year=2012,view='open_water'):
         cb.set_ticks(np.arange(0,vmax+.1,5));cb.set_label('Temperature (°C)')
         _months(ax,d.date.iloc[0],d.date.iloc[-1]);_axis(ax)
         ax.set_xlabel(str(year))
-        ax.set_title(f"{simulation.lake.name} | {'Open-water season' if view=='open_water' else 'Full year'}, {year}",loc='center',fontsize=18,pad=14)
+        ax.set_title(f"{simulation.lake.name} | Weekly mean thermal structure\n{'Open-water season' if view=='open_water' else 'Full year'}, {year}",loc='center',fontsize=18,pad=14)
     return fig
 
 
@@ -213,7 +244,7 @@ def compare_temperature(first,second,year=2012,view='open_water'):
             im=_section(ax,r,d,vmax,f'({chr(97+i)}) {r.lake.name} — {r.lake.mean_depth_m:.1f} m')
             _months(ax,start,end);ax.set_xlabel(str(year))
         cb=fig.colorbar(im,ax=list(axes),shrink=.92,pad=.025);cb.set_ticks(np.arange(0,vmax+.1,5));cb.set_label('Temperature (°C)')
-        fig.suptitle(f"Thermal structure | {'Open-water-season window' if view=='open_water' else 'Full year'}, {year}",fontsize=18,fontweight='bold')
+        fig.suptitle(f"Weekly mean thermal structure | {'Open-water-season window' if view=='open_water' else 'Full year'}, {year}",fontsize=18,fontweight='bold')
     return fig
 
 
@@ -232,4 +263,5 @@ def compare_winter(first,second,ending_year=2014):
         fig.suptitle(f'Snow and ice | Winter {int(ending_year)-1}–{int(ending_year)}',fontsize=18,fontweight='bold',y=.98)
         fig.subplots_adjust(left=.09,right=.98,top=.87,bottom=.12)
     return fig
+
 

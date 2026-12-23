@@ -171,7 +171,7 @@ class Dashboard:
         self.winter_year = W.Dropdown(options=[('{}–{}'.format(y-1, y), y) for y in range(1995, 2100)], value=2014, description='Winter', disabled=True, layout=W.Layout(width='230px'))
         self.outputs = [W.Output(), W.Output(), W.Output()]
         self.result_tabs = ResultPanels(pages=[W.VBox([self.statistics, self.annual_variable, self.outputs[0], self.baseline_info]),
-            W.VBox([self.thermal_year, self.outputs[1], W.HTML('<p class="flake-small">The longest continuous open-water interval in the selected year. Vertical temperatures follow FLake’s bulk-profile reconstruction (Mironov, 2008).</p>')]),
+            W.VBox([self.thermal_year, self.outputs[1], W.HTML('<p class="flake-small">Weekly mean thermal structure during the longest continuous open-water interval in the selected year. Daily FLake profiles are reconstructed first, then temperatures are averaged at each depth over non-overlapping seven-model-day windows; the last window may be shorter. Model outputs and annual statistics retain their daily resolution.</p>')]),
             W.VBox([self.winter_year, self.outputs[2], W.HTML('<p class="flake-small">Snow above the interface; ice extends downward. The window follows cover formation and melt, with approximately ten days of padding.</p>')])],
             titles=['Annual response', 'Thermal structure', 'Snow and ice'])
         coverage = '1,925 Minnesota lakes' if len(self.catalogue) == 1925 else '{} preview lakes · full catalogue: 1,925'.format(len(self.catalogue))
@@ -481,6 +481,7 @@ class Dashboard:
 
 def launch(root=ROOT, local_export=None, cache=None, default_lake='10000200'):
     return Dashboard(root=root, local_export=local_export, cache=cache, default_lake=default_lake).display()
+
 
 
 

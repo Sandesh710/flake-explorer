@@ -185,7 +185,7 @@ def thermal_figure(simulation,year=2012,view='open_water'):
         cb.set_ticks(np.arange(0,vmax+.1,5));cb.set_label('Temperature (°C)')
         _months(ax,d.date.iloc[0],d.date.iloc[-1]);_axis(ax)
         ax.set_xlabel(str(year))
-        ax.set_title(f"{simulation.lake.name} | Weekly mean thermal structure\n{'Open-water season' if view=='open_water' else 'Full year'}, {year}",loc='center',fontsize=18,pad=14)
+        ax.set_title(f"{simulation.lake.name} | Thermal structure\n{'Open-water season' if view=='open_water' else 'Full year'}, {year}",loc='center',fontsize=18,pad=14)
     return fig
 
 
@@ -244,7 +244,7 @@ def compare_temperature(first,second,year=2012,view='open_water'):
             im=_section(ax,r,d,vmax,f'({chr(97+i)}) {r.lake.name} — {r.lake.mean_depth_m:.1f} m')
             _months(ax,start,end);ax.set_xlabel(str(year))
         cb=fig.colorbar(im,ax=list(axes),shrink=.92,pad=.025);cb.set_ticks(np.arange(0,vmax+.1,5));cb.set_label('Temperature (°C)')
-        fig.suptitle(f"Weekly mean thermal structure | {'Open-water-season window' if view=='open_water' else 'Full year'}, {year}",fontsize=18,fontweight='bold')
+        fig.suptitle(f"Thermal structure | {'Open-water-season window' if view=='open_water' else 'Full year'}, {year}",fontsize=18,fontweight='bold')
     return fig
 
 
@@ -263,5 +263,6 @@ def compare_winter(first,second,ending_year=2014):
         fig.suptitle(f'Snow and ice | Winter {int(ending_year)-1}–{int(ending_year)}',fontsize=18,fontweight='bold',y=.98)
         fig.subplots_adjust(left=.09,right=.98,top=.87,bottom=.12)
     return fig
+
 
 

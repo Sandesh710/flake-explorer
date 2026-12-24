@@ -1,37 +1,33 @@
 # Maintaining FLake Explorer
 
-## Applying the optical-forcing update
+## What belongs in the repository
 
-Run the supplied MSI update notebook. It creates a new scratch-global staging directory, verifies all historical lake cycles, builds the compact optical dataset, updates a copy of the current code/documentation, and tests representative real lake experiments. Original research files and the live repository are not modified.
+Keep the notebook, model modules, catalogue, checked optical cycles, map assets, documentation, citations and verification records together. Use `.gitignore` for caches, local weather exports and generated results. The old root file named `download` contains ignore patterns; after adding `.gitignore`, that redundant file can be removed.
 
-Review `OPTICS_UPDATE_REPORTS.zip` and the model sensitivity statistics. If any lake fails the historical-cycle audit, the builder reports it rather than averaging it or silently shrinking the catalogue. A public update ZIP is produced only when all required build and model checks pass.
+Weather remains in the existing `data-v2.0.0` release. Its 78 asset names, bytes and hashes match `data/data_manifest.json`. Do not replace these assets or re-upload the weather for documentation or figure updates. Old versions depend on their identities.
 
-Test `FLake_Optics_Colab_Preview.zip` with the generated preview notebook in Colab before committing. It includes four real lakes and the selected pilot SSP; the code and optical data match the staged public version. The restricted preview is separate from the full catalogue.
+## Scientific boundaries
 
-## Files to commit
+Preserve `flake/physics.py`, the integration loop and the archived verification results. New default optical processing is documented separately from recorded-input reproduction. The weekly figure averages reconstructed daily temperature at each depth and does not modify the simulation or annual indicators. See the interpretation notes in the user guide.
 
-Upload the contents of the generated `flake-explorer` folder with directories preserved. Commit the changed Python modules, the two small `data/optics_*` files, the notebooks, README, documentation and generated verification reports together. Suggested message: `Use a repeating historical optical cycle with daily interpolation`.
+The old verification JSON files retain the status and paths recorded when they were generated. They are historical evidence, not claims that every current interface change or every default scenario has been rerun.
 
-Do not upload the build's local input export, caches, model-output folder or the Colab preview ZIP into Git history. No token or automated commit is required for this workflow. Use the existing GitHub web editor/manual commit workflow.
+## Preparing a software release
 
-The weather release **data-v2.0.0 is already published**. Its 78 assets and `data/data_manifest.json` stay unchanged. No re-upload of the 7.19 GiB weather data is needed for this optical update. Archive checksums are verified first; the documented optical transformation occurs afterward in the experiment wrapper.
+1. Apply the approved code, documentation and Riley preview changes with folders preserved.
+2. Keep the official FLake attribution and upstream permission notices. The upstream download page identifies MIT licensing. Decide the reuse terms for original project contributions explicitly; do not imply that model/data citation alone grants those permissions.
+3. Validate `CITATION.cff`, compile the notebook cells and Python modules, verify the catalogue/optics identities, then run a real default experiment. Test lake selection, changed settings, plots and export. Save the tested package versions with the release.
+4. The publication notebook is configured to clone the software tag `v2.0.0`. Commit its final files, then create that software tag/release from the same commit. Until that tag exists, the new notebook cannot clone it in a fresh Colab runtime. The existing data tag is distinct and must stay unchanged.
+5. Enable the public repository in Zenodo before creating a software release if using its GitHub integration. Alternatively archive the exact software snapshot manually. Do not assign an existing study-data DOI to different software contents without confirming that the DOI record actually contains that software/version.
+6. Verify the published record and cite its exact DOI/version. A reserved DOI or private draft is not yet a publicly accessible archive.
+7. Open the tagged notebook in a fresh Colab runtime and run Setup and Open FLake. Confirm the resolved source revision, a default run, a seasonal figure and the downloaded experiment. This final public-URL test follows creation of the tag.
 
-## Scientific verification
+If the companion study archive already contains the exact software snapshot, it can serve as the persistent archive; a second DOI is not automatically required. The manuscript should distinguish the study archive, original FLake source and live Explorer.
 
-`data/optics_manifest.json` identifies the compact optical file, original input manifest and preparation method. `flake/optics.py` checks the identity before use. Optical mode and optical manifest identity participate in experiment cache keys and exported settings. A new optical dataset therefore needs an updated optical manifest and fresh tests.
+## Editing and testing
 
-The default is an interpolated repeating historical cycle. Monthly-cycle and constant alternatives run through their own warm-up. Archived-input reproduction remains available through the Python recorded mode. Do not label new default results as identical to archived production output.
+Interface controls live in `flake/dashboard.py`; model options in `flake/configuration.py`; scientific annual definitions in `flake/indicators.py`; figures in `flake/plotting.py` and `flake/annual_plot.py`. Clear loaded modules and restart a live runtime after replacing code. Existing sessions can otherwise retain old modules, results and figures.
 
-Retain the original source notices, citations and unchanged physics. Do not overwrite old research outputs or reinterpret past manuscript results as recalculated with the new optical forcing. The old verification reports and example images remain historical records; their scope is stated in the README.
+For original production comparisons, `verification/preview_check.py` requires the verified MSI input export and original reference output files; these references are not bundled in GitHub. Use a documented MSI path and retain the reports.
 
-## Test after the manual update
-
-Open the public notebook in a fresh Colab runtime. Run a default lake/scenario, change the optical mode, change the plot year, try a second SSP, and inspect the downloaded settings and daily Kd columns. Test snow off, sediment off and a changed depth. The map, search, lake outlines and integrated result navigation should retain their accepted behavior.
-
-Live Colab runtimes retain loaded code and caches until restarted/reloaded. GitHub notebook viewing authorization does not authenticate Python downloads from a private repository. The current public repository and published data release must remain accessible to users.
-
-## Other maintenance
-
-Edit user-facing controls in `flake/dashboard.py`, annual indicators in `flake/indicators.py`, and figures in the plotting modules. Keep definitions documented. The direct `simulate` API uses supplied daily input Kd in recorded mode; cycle modes require inputs prepared by `ExperimentRunner` or `OpticalCycles.apply`.
-
-Update the original weather manifest only when exporting a separate verified weather dataset. Preserve existing release assets for older code versions. No blanket license for inherited third-party code is asserted by this update.
+`Preview_FLake_Colab.ipynb` is an optional developer upload workflow, not the public entry point. Keep it only if that separate preview ZIP is still maintained. Users should open `Run_FLake.ipynb`.

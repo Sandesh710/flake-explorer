@@ -37,9 +37,9 @@ The complete forcing dataset is approximately **7.19 GiB**, stored as **78 relea
 
 Changing a scientific setting requires a new run. Changing a plot year redraws the existing result. Identical experiment settings reuse the session's cached computation; SSP branches share a historical run only when every scientific setting agrees.
 
-![Weekly mean thermal structure: Bde Maka Ska, 2057](assets/example_thermal.png)
+![Thermal structure of Riley Lake, 2012](assets/example_thermal.png)
 
-*Example from the Bde Maka Ska SSP2-4.5 experiment with smooth seasonal light extinction. The section shows weekly mean reconstructed temperatures, using the existing colour scale and no mixed-layer-depth overlay.*
+*Thermal structure of Riley Lake during the 2012 open-water season. Colours show weekly mean water temperature (°C) by depth and date.*
 
 ## Definitions
 
@@ -81,6 +81,9 @@ The archived century input export passed **9,625 lake/period cases**. Earlier pr
 
 FLake was developed by **Dmitrii Mironov and collaborators at the German Weather Service (DWD)**. Original code-owner notices remain in the physics source. Reference: Mironov (2008), *Parameterization of Lakes in Numerical Weather Prediction. Description of a Lake Model*, COSMO Technical Report 11, [doi:10.5676/DWD_pub/nwv/cosmo-tr_11](https://doi.org/10.5676/DWD_pub/nwv/cosmo-tr_11). See [NOTICE.md](NOTICE.md) and [CITATION.cff](CITATION.cff) for model, data and companion-study attribution.
 
+The Explorer is an interactive experiment tool. Its default interpolated optical inputs and all-open-water annual summaries differ from the archived manuscript workflow; use the archived study code and outputs for manuscript reproduction. See [limitations and interpretation](docs/USER_GUIDE.md#limitations-and-interpretation).
+
 For input details and experiments, see [the user guide](docs/USER_GUIDE.md). For release uploads and updating the notebook, see [maintaining this repository](docs/MAINTAINING.md).
+
 
 

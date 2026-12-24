@@ -59,3 +59,11 @@ The bundled catalogue and area-retention relation are specific to the Minnesota 
 Annual figures show Sen’s slope over 2015–2099 as the median of all valid pairwise annual slopes, scaled to one decade: °C per decade for open-water mean mixed-layer temperature and days per decade for open-water duration and the two ice dates. Missing events are omitted, never replaced by zeros. Ice-date slopes use the continuous seasonal coordinate. Shading marks 2020–2040, 2050–2070 and 2080–2099. The same slopes are recorded in the experiment download.
 
 
+
+## Limitations and interpretation
+
+FLake represents a basin-mean water column using a bulk, self-similar temperature profile. Display depths are reconstructed coordinates, not independently simulated layers or local bathymetry. Results are driven by one climate model and do not express inter-model projection uncertainty. Changes to the user settings are experiments, not new calibrations.
+
+The integration uses daily meteorological forcing and a one-day timestep. A diagnostic of selected rapid mixed-layer shoaling events in Bde Maka Ska showed sensitivity to shorter integration steps under fixed daily forcing. A full timestep-convergence study has not been completed. Weekly averaging improves the seasonal figure but does not demonstrate numerical convergence or remove sensitivity in the daily states. Consult the daily outputs before interpreting individual rapid transitions.
+
+The original production comparisons apply to recorded optical forcing. Current default runs use the interpolated repeating historical cycle and may differ from those results. The Explorer also summarizes temperature over all modeled ice-free days. The archived manuscript code and outputs, rather than the current interactive defaults, define the exact study analysis.
